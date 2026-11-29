@@ -165,17 +165,20 @@
     contact: ['الأرقام والإعدادات', 'رقم المحفظة وواتساب ونسبة الخصم.']
   };
 
+  function showTab(tab) {
+    $$('[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === tab));
+    $$('.tab-panel').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== tab));
+    const t = TITLES[tab] || ['', ''];
+    $('#pageTitle').textContent = t[0];
+    $('#pageSub').textContent = t[1];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   function bindTabs() {
-    $$('.side nav a').forEach(a => {
+    $$('[data-tab]').forEach(a => {
       a.addEventListener('click', e => {
         e.preventDefault();
-        const tab = a.dataset.tab;
-        $$('.side nav a').forEach(x => x.classList.toggle('on', x === a));
-        $$('.tab-panel').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== tab));
-        const t = TITLES[tab] || ['', ''];
-        $('#pageTitle').textContent = t[0];
-        $('#pageSub').textContent = t[1];
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showTab(a.dataset.tab);
       });
     });
   }
