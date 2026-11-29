@@ -23,13 +23,131 @@
   };
 
   let SERVICES_LIST = SERVICES;
+  let SETTINGS = {};
+
+  const ICONS = {
+    spark: '<path d="M12 3l1.8 4.6L18 9.5l-4.2 1.9L12 16l-1.8-4.6L6 9.5l4.2-1.9L12 3z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15z"/>',
+    ads: '<path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/>',
+    shield: '<path d="M12 3l7 3v6c0 4.2-3 7.5-7 9-4-1.5-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+    badge: '<circle cx="12" cy="10" r="6"/><path d="M9 15.5L8 21l4-2 4 2-1-5.5"/><path d="M10 10l1.5 1.5L14 9"/>',
+    doc: '<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/>',
+    card: '<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h3"/>',
+    star: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7L12 3z"/>',
+    chart: '<path d="M4 20V9"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+    users: '<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11a3 3 0 1 0 0-6"/><path d="M18 20a6 6 0 0 0-2-4.5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/>',
+    bolt: '<path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/>',
+    phone: '<path d="M7 3h3l2 5-2.5 1.5a12 12 0 0 0 5 5L16 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2z"/>'
+  };
+
+  async function loadSettings() {
+    if (MOCK) return SETTINGS;
+    try {
+      const s = await api('/rest/v1/rpc/get_settings', { method: 'POST', body: {} });
+      if (s && typeof s === 'object') SETTINGS = s;
+    } catch (e) { /* keep built-in copy */ }
+    return SETTINGS;
+  }
+
+  function st(path, fb) {
+    let o = SETTINGS;
+    const parts = String(path).split('.');
+    for (let i = 0; i < parts.length; i++) {
+      if (o == null || typeof o !== 'object') return fb;
+      o = o[parts[i]];
+    }
+    return (o == null || o === '') ? fb : o;
+  }
+
+  /* brand, contact numbers and the announcement bar on every page */
+  function applyChrome() {
+    const name = st('brand.name', 'ميديا بوينت'), tag = st('brand.tagline', ''), mark = st('brand.mark', 'م');
+    $$('.bname').forEach(el => {
+      if (el.firstChild && el.firstChild.nodeType === 3) el.firstChild.nodeValue = name;
+      else el.insertBefore(document.createTextNode(name), el.firstChild);
+      const small = el.querySelector('small');
+      if (small && tag) small.textContent = tag;
+    });
+    $$('.mark').forEach(el => { el.textContent = mark; });
+    const wa = st('contact.whatsapp', CFG.whatsapp || '');
+    if (wa) {
+      CFG.whatsapp = wa;
+      $$('a[href^="https://wa.me/"]').forEach(a => {
+        a.href = 'https://wa.me/' + wa + (a.dataset.msg ? '?text=' + encodeURIComponent(a.dataset.msg) : '');
+      });
+    }
+    const phone = st('contact.phone', '');
+    const fp = $('#footPhone');
+    if (fp && phone) fp.textContent = 'للتواصل: ' + phone;
+    const fn = $('#footNote');
+    if (fn) fn.textContent = st('contact.payNote', '') + (st('contact.hours', '') ? ' — ' + st('contact.hours', '') : '');
+    const an = $('#announce');
+    if (an) {
+      const on = st('announce.on', false), text = st('announce.text', '');
+      if (on && text) { $('#announceText').textContent = text; an.classList.remove('hidden'); }
+      else an.classList.add('hidden');
+    }
+    if (document.title) document.title = document.title.replace(/ميديا بوينت/g, name);
+  }
+
+  /* ---------- home page ---------- */
+  async function initHome() {
+    await loadSettings();
+    await loadServices();
+    applyChrome();
+
+    const setTxt = (sel, v) => { const el = $(sel); if (el && v) el.textContent = v; };
+    setTxt('#heroEyebrow', st('hero.eyebrow', ''));
+    setTxt('#heroTitle', st('hero.title', ''));
+    setTxt('#heroLead', st('hero.lead', ''));
+
+    const chips = st('hero.chips', []);
+    if ($('#heroChips') && Array.isArray(chips) && chips.length) {
+      $('#heroChips').innerHTML = chips.filter(Boolean).map(c => '<span class="chip"><span class="dot"></span> ' + esc(c) + '</span>').join('');
+    }
+
+    $$('[data-sec]').forEach(el => {
+      const v = st(el.dataset.sec, '');
+      if (v) el.textContent = v;
+    });
+
+    const grid = $('#svcGrid');
+    if (grid) {
+      if (!SERVICES_LIST.length) grid.innerHTML = '<div class="soft">مفيش خدمات منشورة دلوقتي.</div>';
+      else grid.innerHTML = SERVICES_LIST.map(s => {
+        const ico = ICONS[s.icon] || ICONS.spark;
+        return '<article class="card svc">'
+          + (s.badge ? '<span class="svc-badge">' + esc(s.badge) + '</span>' : '')
+          + '<span class="svc-ico"><svg viewBox="0 0 24 24">' + ico + '</svg></span>'
+          + '<h3>' + esc(s.name) + '</h3>'
+          + '<p>' + esc(s.desc) + '</p>'
+          + '<div class="svc-foot"><span class="price">من ' + money(s.price) + (s.unit ? '<small>' + esc(s.unit) + '</small>' : '') + '</span>'
+          + '<a class="link" href="order.html">اطلب →</a></div></article>';
+      }).join('');
+    }
+
+    const faqBox = $('#faqList');
+    const faqItems = st('faq.items', []);
+    if (faqBox) {
+      faqBox.innerHTML = (Array.isArray(faqItems) ? faqItems : []).filter(x => x && x.q)
+        .map(x => '<div class="q"><b>' + esc(x.q) + '</b><p>' + esc(x.a || '') + '</p></div>').join('');
+    }
+
+    const rules = st('rules.items', []);
+    if ($('#rulesList')) {
+      $('#rulesList').innerHTML = (Array.isArray(rules) ? rules : []).filter(Boolean)
+        .map(x => '<li>' + esc(x) + '</li>').join('');
+    }
+    setTxt('#rulesTitle', st('sections.rules.title', ''));
+    setTxt('#rulesText', st('sections.rules.sub', ''));
+  }
 
   async function loadServices() {
     if (MOCK) return SERVICES;
     try {
       const rows = await api('/rest/v1/rpc/list_services', { method: 'POST', body: {} });
       if (Array.isArray(rows) && rows.length) {
-        SERVICES_LIST = rows.map(r => ({ id: r.id, name: r.name, desc: r.description || '', price: Number(r.price) || 0, unit: r.unit || '' }));
+        SERVICES_LIST = rows.map(r => ({ id: r.id, name: r.name, desc: r.description || '', price: Number(r.price) || 0, unit: r.unit || '', icon: r.icon || 'spark', badge: r.badge || '' }));
       }
     } catch (e) { /* fall back to built-in list */ }
     return SERVICES_LIST;
@@ -136,6 +254,15 @@
 
   /* ---------- order page ---------- */
   function initOrder() {
+    const pct = Number(st('referral.discount', 15)) || 0;
+    const walletEl = $('#walletNum');
+    if (walletEl) walletEl.textContent = st('contact.wallet', CFG.wallet || '');
+    const wl = document.querySelector('.pay-lbl');
+    if (wl) wl.textContent = 'حوّل على رقم ' + st('contact.walletName', 'اتصالات كاش');
+    const dl = $('#discLabel');
+    if (dl) dl.textContent = 'خصم كود الإحالة (' + pct + '٪)';
+    const rh = $('#refHint');
+    if (rh) rh.textContent = 'لو حد دلك على الموقع، اكتب كوده وهتاخد خصم ' + pct + '٪ على الطلب';
     let step = 1, chosen = null;
     const picks = $('#picks');
     function renderPicks() {
@@ -173,7 +300,8 @@
     function updateSummary() {
       const amount = chosen ? chosen.price : 0;
       const ref = ($('#referral').value || '').trim();
-      const disc = ref ? Math.round(amount * 0.15) : 0;
+      const pct = Number(st('referral.discount', 15)) || 0;
+      const disc = ref && pct ? Math.round(amount * pct / 100) : 0;
       $('#sumService').textContent = chosen ? chosen.name : '—';
       $('#sumPrice').textContent = money(amount);
       $('#sumDisc').textContent = disc ? '− ' + money(disc) : '—';
@@ -463,11 +591,14 @@
   }
 
   /* ---------- boot ---------- */
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', async () => {
     const page = document.body.dataset.page;
+    if (page === 'dash') return initDash();
+    await loadSettings();
+    applyChrome();
+    if (page === 'home') initHome();
     if (page === 'order') initOrder();
     if (page === 'track') initTrack();
-    if (page === 'dash') initDash();
     if (MOCK && page !== 'dash') {
       const b = document.createElement('div');
       b.className = 'mockbar';
