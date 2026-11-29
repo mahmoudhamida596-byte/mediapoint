@@ -556,3 +556,21 @@ body{overflow-x:hidden}
 .side nav a{padding:11px 14px}
 .side nav a.on{box-shadow:inset -3px 0 0 var(--accent)}
 .main{background:#F6F8FA}
+
+/* v8 table like reference */
+.svc-table-wrap{background:#fff;border:1px solid #D6E6F7;border-radius:14px;overflow:hidden}
+.svc-table{width:100%;border-collapse:collapse;font-size:14px}
+.svc-table thead th{background:#EAF3FC;color:#1d3a5c;font-weight:800;padding:12px 14px;text-align:right;font-size:13px}
+.svc-table td{padding:12px 14px;border-top:1px solid #E6EEF7;vertical-align:middle}
+.svc-table .grp td{background:#F6FAFE;font-weight:800;font-size:15px;padding:14px;border-top:2px solid #D6E6F7}
+.grp-ico{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent-s);margin-inline-start:10px;vertical-align:middle}
+.grp-ico svg{width:16px;height:16px;stroke:var(--accent-d);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-id{color:var(--soft);width:44px}
+.c-name{font-weight:700}
+.c-price{font-weight:800;white-space:nowrap}
+.c-price small{color:var(--soft);font-weight:600;margin-inline-start:4px}
+.btn-view{border:0;background:#E8F1FB;color:#1d4f8f;font:inherit;font-weight:800;font-size:13px;padding:6px 16px;border-radius:8px;cursor:pointer}
+.svc-table .row:hover td{background:#FBFDFF}
+.svc-table .desc td{background:#FAFCFE;color:var(--muted);line-height:1.8;font-size:13.5px}
+.svc-badge-i{background:#EAF7F1;color:var(--accent-d);font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-inline-start:6px}
+@media(max-width:640px){.svc-table{font-size:13px}.svc-table td,.svc-table th{padding:10px 8px}.svc-table thead th:nth-child(4){display:none}.btn-view{padding:5px 10px}}
