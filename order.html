@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلب خدمة — ميديا بوينت</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="order">
+
+<header class="topbar">
+  <div class="wrap bar">
+    <div class="brand"><span class="mark">م</span><span class="bname">ميديا بوينت<small>إعلانات · توثيق · اشتراكات</small></span></div>
+    <nav class="nav"><a href="index.html">الرئيسية</a><a href="index.html#services">الخدمات</a><a href="index.html#rules">الشروط</a><a href="track.html">تتبع طلبك</a></nav>
+    <div class="bar-cta"><a class="btn btn-ghost" href="https://wa.me/201132082640" target="_blank" rel="noopener">واتساب</a></div>
+  </div>
+</header>
+
+<div class="pagehead">
+  <div class="wrap">
+    <h1>اطلب خدمتك</h1>
+    <p>ثلاث خطوات: اختار الخدمة، اكتب بياناتك، وبعدها حوّل المبلغ على اتصالات كاش وارفق صورة التحويل.</p>
+    <div class="stepper" id="stepper">
+      <span class="st active" data-k="1"><i>١</i> الخدمة</span>
+      <span class="st-line"></span>
+      <span class="st" data-k="2"><i>٢</i> بياناتك</span>
+      <span class="st-line"></span>
+      <span class="st" data-k="3"><i>٣</i> الدفع</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap layout">
+
+  <div>
+
+    <section class="panel step-panel" data-step="1">
+      <div class="panel-h"><h3>١. اختار الخدمة</h3><span>الخدمة بتتحدد من القايمة، مش بالكتابة</span></div>
+      <div class="picks" id="picks"></div>
+      <div style="margin-top:18px;display:flex;justify-content:flex-end">
+        <button class="btn btn-primary" id="nextBtn" disabled>التالي: بياناتك ←</button>
+      </div>
+    </section>
+
+    <section class="panel step-panel hidden" data-step="2">
+      <div class="panel-h"><h3>٢. بياناتك</h3><span>كل خانة عليها علامة * مطلوبة</span></div>
+      <div class="form">
+        <div class="field">
+          <label>الاسم الثلاثي <em>*</em></label>
+          <input class="inp" id="fullName" placeholder="مثال: محمود رمضان أحمد" autocomplete="name">
+        </div>
+        <div class="field">
+          <label>رقم الموبايل (واتساب) <em>*</em></label>
+          <input class="inp" id="phone" placeholder="01xxxxxxxxx" inputmode="numeric" autocomplete="tel" style="direction:ltr;text-align:right">
+          <span class="hint">هنا هيوصلك تأكيد الطلب وتحديثات التنفيذ</span>
+        </div>
+        <div class="field">
+          <label>الخدمة أو الاشتراك المطلوب <em>*</em></label>
+          <input class="inp" id="purpose" placeholder="مثال: ChatGPT Plus — شهر واحد">
+        </div>
+        <div class="field">
+          <label>هتستخدمه في إيه؟ <em>*</em></label>
+          <input class="inp" id="details" placeholder="مثال: كتابة محتوى إعلانات وتقارير حملات">
+        </div>
+        <div class="field full">
+          <label>كود الخصم / كود إحالة (اختياري)</label>
+          <input class="inp" id="referral" placeholder="MR-1042">
+          <span class="hint">لو حد دلك على الموقع، اكتب كوده وهتاخد خصم ١٥٪ على الطلب</span>
+        </div>
+      </div>
+      <div class="note">بإرسال الطلب أنت موافق على إن الطلبات المخالفة للشروط (أغاني وموسيقى ومحتوى نسائي) بتترفض والمبلغ بيترد كامل.</div>
+      <div style="margin-top:18px;display:flex;justify-content:space-between;gap:10px">
+        <button class="btn btn-ghost" id="backBtn">→ رجوع</button>
+        <button class="btn btn-primary" id="toPayBtn">التالي: الدفع ←</button>
+      </div>
+    </section>
+
+    <section class="panel step-panel hidden" data-step="3">
+      <div class="panel-h"><h3>٣. الدفع — اتصالات كاش</h3><span>تحويل من محفظتك على الرقم اللي تحت</span></div>
+
+      <div class="paybox">
+        <div>
+          <span class="pay-lbl">حوّل على رقم اتصالات كاش</span>
+          <div class="pay-num" id="walletNum">01132082640</div>
+          <span class="hint">المبلغ المطلوب: <b id="payAmount">—</b></span>
+        </div>
+        <button class="btn btn-ghost sm" id="copyWallet" type="button">نسخ الرقم</button>
+      </div>
+
+      <div class="form" style="margin-top:16px">
+        <div class="field">
+          <label>حوّلت من رقم <em>*</em></label>
+          <input class="inp" id="transferFrom" placeholder="01xxxxxxxxx" inputmode="numeric" style="direction:ltr;text-align:right">
+          <span class="hint">رقم المحفظة اللي حوّلت منه، عشان نطابق التحويل</span>
+        </div>
+        <div class="field">
+          <label>رقم عملية التحويل (اختياري)</label>
+          <input class="inp" id="transferRef" placeholder="رقم العملية من رسالة اتصالات">
+        </div>
+        <div class="field full">
+          <label>صورة التحويل <em>*</em></label>
+          <label class="upload" for="receipt">
+            <input type="file" id="receipt" accept="image/*" hidden>
+            <span class="up-ico">↑</span>
+            <span><b>ارفق صورة التحويل</b><small>سكرين شوت من رسالة اتصالات كاش — JPG أو PNG</small></span>
+          </label>
+          <div class="file-row hidden" id="fileRow"><span id="fileName"></span></div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;display:flex;justify-content:space-between;gap:10px">
+        <button class="btn btn-ghost" id="backBtn2">→ رجوع</button>
+        <button class="btn btn-primary" id="submitBtn">تأكيد وإرسال الطلب</button>
+      </div>
+    </section>
+
+    <section class="panel done-card hidden" id="donePanel">
+      <div class="big-ok">✓</div>
+      <h3>طلبك اتسجل</h3>
+      <div class="done-code" id="doneCode">MB-1043</div>
+      <p class="muted" style="font-size:13.5px;max-width:460px;margin:0 auto 16px">
+        احتفظ برقم الطلب ده. هنراجع صورة التحويل، وأول ما يتأكد هيبدأ التنفيذ، وهتتابع الحالة في أي وقت برقم الطلب ورقم موبايلك.
+      </p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary" id="doneWa" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+        <a class="btn btn-ghost" href="track.html">تتبع الطلب</a>
+      </div>
+    </section>
+
+  </div>
+
+  <aside class="summary">
+    <h4>ملخص الطلب</h4>
+    <div class="sum-row"><span>الخدمة</span><b id="sumService">—</b></div>
+    <div class="sum-row"><span>سعر الخدمة</span><b id="sumPrice">—</b></div>
+    <div class="sum-row"><span>خصم كود الإحالة (١٥٪)</span><b id="sumDisc" style="color:var(--accent-d)">—</b></div>
+    <div class="sum-total"><span>الإجمالي</span><b id="sumTotal">—</b></div>
+    <div class="note">الطلب مش بيتنفذ غير بعد مراجعة صورة التحويل. هتقدر تتابع حالة الطلب برقمه.</div>
+  </aside>
+
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+document.getElementById('copyWallet').addEventListener('click', function () {
+  var t = document.getElementById('walletNum').textContent.trim();
+  navigator.clipboard && navigator.clipboard.writeText(t);
+  this.textContent = 'اتنسخ ✓';
+  var b = this;
+  setTimeout(function () { b.textContent = 'نسخ الرقم'; }, 1800);
+});
+</script>
+</body>
+</html>
