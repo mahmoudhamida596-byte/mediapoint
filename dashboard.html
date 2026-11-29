@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم — ميديا بوينت</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="app" data-page="dash">
+
+<div class="login-wrap" id="login">
+  <div class="login-card">
+    <h1>لوحة التحكم</h1>
+    <p>دخول المالك بس. الإيميل والباسورد اللي عملت بيهم الحساب.</p>
+    <div class="field">
+      <label>الإيميل</label>
+      <input class="inp" id="email" type="email" placeholder="you@example.com" style="direction:ltr;text-align:right">
+    </div>
+    <div class="field">
+      <label>الباسورد</label>
+      <input class="inp" id="pass" type="password" placeholder="••••••••">
+    </div>
+    <button class="btn btn-primary block" id="loginBtn" style="margin-top:6px">دخول</button>
+    <div style="display:flex;align-items:center;gap:10px;margin:16px 0 12px">
+      <span style="flex:1;height:1px;background:var(--line)"></span>
+      <span class="soft" style="font-size:12px">أو</span>
+      <span style="flex:1;height:1px;background:var(--line)"></span>
+    </div>
+    <button class="btn btn-ghost block" id="otpBtn">ابعتلي لينك دخول على الإيميل</button>
+    <div class="note" style="margin-top:14px">مفيش زوار هيشوفوا الصفحة دي. كل الطلبات وحالاتها بتظهر هنا بس.</div>
+    <div style="margin-top:14px;text-align:center"><a class="link" href="index.html">→ رجوع للموقع</a></div>
+  </div>
+</div>
+
+<div class="shell hidden" id="dash">
+
+  <aside class="side">
+    <div class="brand"><span class="mark">م</span><span class="bname">ميديا بوينت<small>لوحة التحكم</small></span></div>
+    <nav>
+      <a class="on" href="dashboard.html">الطلبات</a>
+      <a href="index.html">الموقع</a>
+      <a href="order.html">صفحة الطلب</a>
+      <a href="track.html">صفحة التتبع</a>
+    </nav>
+    <div class="side-foot">
+      <span class="av">م</span>
+      <div><b>محمود رمضان</b><small>مالك الموقع</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="main-top">
+      <div>
+        <h1>الطلبات</h1>
+        <p>كل طلب جديد بيظهر هنا في نفس اللحظة، وتغيير الحالة بيظهر للعميل في صفحة التتبع.</p>
+      </div>
+      <div class="top-tools">
+        <a class="btn btn-ghost sm" href="#" id="logout">خروج</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="lbl">إجمالي الطلبات</div><div class="num" id="sTotal">—</div></div>
+      <div class="stat"><div class="lbl">بانتظار مراجعة التحويل</div><div class="num" id="sNew">—</div><div class="delta warn">محتاجة تصرف</div></div>
+      <div class="stat"><div class="lbl">بانتظار التنفيذ / قيد التنفيذ</div><div class="num" id="sRun">—</div></div>
+      <div class="stat"><div class="lbl">تم التنفيذ</div><div class="num" id="sDone">—</div></div>
+      <div class="stat"><div class="lbl">إجمالي التحصيل</div><div class="num" id="sMoney">—</div></div>
+    </div>
+
+    <section class="box">
+      <div class="box-h"><h3>آخر الطلبات</h3><span class="soft" style="font-size:12px">غيّر الحالة من القايمة على يمين كل طلب</span></div>
+      <div style="overflow-x:auto">
+        <table class="tbl dash-tbl">
+          <thead>
+            <tr><th>#</th><th>العميل</th><th>الخدمة</th><th>الإجمالي</th><th>التحويل</th><th>الحالة</th><th>الوقت</th><th>تغيير الحالة</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="box" style="margin-top:16px">
+      <div class="box-h"><h3>الخدمات والأسعار</h3><span class="soft" style="font-size:12px">غيّر السعر ودوس حفظ — بيظهر على صفحة الطلب فوراً</span></div>
+      <table class="tbl dash-tbl">
+        <thead><tr><th>الخدمة</th><th>السعر (ج.م)</th><th></th></tr></thead>
+        <tbody id="svcRows"></tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
