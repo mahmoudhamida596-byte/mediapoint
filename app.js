@@ -121,17 +121,18 @@
       const draw = () => {
         const list = SERVICES_LIST.filter(s => (curCat === 'الكل' || s.cat === curCat) && (!q || (s.name + ' ' + s.desc).includes(q)));
         if (!list.length) { grid.innerHTML = '<div class="soft">مفيش خدمات بالشكل ده. جرّب كلمة تانية.</div>'; return; }
-        grid.innerHTML = list.map(s => {
-          const ico = ICONS[s.icon] || ICONS.spark;
-          return '<article class="card svc">'
-            + (s.badge ? '<span class="svc-badge">' + esc(s.badge) + '</span>' : '')
-            + '<span class="svc-ico"><svg viewBox="0 0 24 24">' + ico + '</svg></span>'
-            + '<span class="svc-cat">' + esc(s.cat) + '</span>'
-            + '<h3>' + esc(s.name) + '</h3>'
-            + '<p>' + esc(s.desc) + '</p>'
-            + '<div class="svc-foot"><span class="price">' + (s.price > 0 ? 'من ' + money(s.price) + (s.unit ? '<small>' + esc(s.unit) + '</small>' : '') : 'السعر بالاتفاق') + '</span>'
-            + '<a class="btn btn-primary sm" href="order.html">اطلب</a></div></article>';
-        }).join('');
+        const groups = [];
+        list.forEach(s => { let g = groups.find(x => x.cat === s.cat); if (!g) groups.push(g = { cat: s.cat, items: [] }); g.items.push(s); });
+        let n = 0;
+        grid.innerHTML = '<div class="svc-table-wrap"><table class="svc-table"><thead><tr><th>#</th><th>الخدمة</th><th>السعر</th><th>الوصف</th><th></th></tr></thead>'
+          + groups.map(g => '<tbody><tr class="grp"><td colspan="5"><span class="grp-ico"><svg viewBox="0 0 24 24">' + (ICONS[g.items[0].icon] || ICONS.spark) + '</svg></span>' + esc(g.cat) + '</td></tr>'
+            + g.items.map(s => { n++; return '<tr class="row"><td class="c-id">' + n + '</td><td class="c-name">' + esc(s.name) + (s.badge ? ' <span class="svc-badge-i">' + esc(s.badge) + '</span>' : '') + '</td>'
+              + '<td class="c-price">' + (s.price > 0 ? money(s.price) + (s.unit ? '<small>' + esc(s.unit) + '</small>' : '') : 'بالاتفاق') + '</td>'
+              + '<td><button type="button" class="btn-view">عرض</button></td>'
+              + '<td><a class="btn btn-primary sm" href="order.html">اطلب</a></td></tr>'
+              + '<tr class="desc hidden"><td></td><td colspan="4">' + esc(s.desc || 'كلمني على واتساب لأي تفاصيل.') + '</td></tr>'; }).join('')
+            + '</tbody>').join('') + '</table></div>';
+        grid.querySelectorAll('.btn-view').forEach(b => b.onclick = () => b.closest('tr').nextElementSibling.classList.toggle('hidden'));
       };
       if (bar) {
         bar.innerHTML = '<div class="svc-tabs">' + cats.map((c, i) => '<button type="button" class="svc-tab' + (i ? '' : ' on') + '">' + esc(c) + '</button>').join('') + '</div>'
