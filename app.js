@@ -129,7 +129,7 @@
             + '<span class="svc-cat">' + esc(s.cat) + '</span>'
             + '<h3>' + esc(s.name) + '</h3>'
             + '<p>' + esc(s.desc) + '</p>'
-            + '<div class="svc-foot"><span class="price">من ' + money(s.price) + (s.unit ? '<small>' + esc(s.unit) + '</small>' : '') + '</span>'
+            + '<div class="svc-foot"><span class="price">' + (s.price > 0 ? 'من ' + money(s.price) + (s.unit ? '<small>' + esc(s.unit) + '</small>' : '') : 'السعر بالاتفاق') + '</span>'
             + '<a class="btn btn-primary sm" href="order.html">اطلب</a></div></article>';
         }).join('');
       };
