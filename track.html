@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تتبع طلبك — ميديا بوينت</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="track">
+
+<header class="topbar">
+  <div class="wrap bar">
+    <div class="brand"><span class="mark">م</span><span class="bname">ميديا بوينت<small>إعلانات · توثيق · اشتراكات</small></span></div>
+    <nav class="nav"><a href="index.html">الرئيسية</a><a href="index.html#services">الخدمات</a><a class="on" href="track.html">تتبع طلبك</a></nav>
+    <div class="bar-cta"><a class="btn btn-ghost" href="https://wa.me/201132082640" target="_blank" rel="noopener">واتساب</a><a class="btn btn-primary" href="order.html">اطلب خدمة</a></div>
+  </div>
+</header>
+
+<div class="pagehead">
+  <div class="wrap">
+    <h1>تتبع طلبك</h1>
+    <p>برقم الطلب ورقم الموبايل اللي طلبت بيه — من غير حساب ولا تسجيل دخول.</p>
+  </div>
+</div>
+
+<div class="wrap layout">
+
+  <div>
+    <section class="panel">
+      <div class="panel-h"><h3>هات بيانات طلبك</h3><span>الاتنين مطلوبين</span></div>
+      <div class="form">
+        <div class="field">
+          <label>رقم الطلب <em>*</em></label>
+          <input class="inp" id="trackCode" placeholder="MB-1042" style="direction:ltr;text-align:right">
+          <span class="hint">وصللك على واتساب في نفس لحظة الطلب</span>
+        </div>
+        <div class="field">
+          <label>رقم الموبايل <em>*</em></label>
+          <input class="inp" id="trackPhone" placeholder="01xxxxxxxxx" inputmode="numeric" style="direction:ltr;text-align:right">
+        </div>
+      </div>
+      <div style="margin-top:16px"><button class="btn btn-primary" id="trackBtn">اعرض حالة الطلب</button></div>
+    </section>
+
+    <section class="panel hidden" id="result">
+      <div class="res-top">
+        <h3 id="resCode">طلب رقم MB-1042</h3>
+        <span class="badge b-new" id="resBadge">بانتظار مراجعة التحويل</span>
+      </div>
+      <div class="sum-row"><span>الخدمة</span><b id="resService">—</b></div>
+      <div class="sum-row"><span>المبلغ</span><b id="resAmount">—</b></div>
+      <div class="sum-row"><span>الإجمالي المطلوب</span><b id="resTotal">—</b></div>
+      <div class="sum-row"><span>طريقة الدفع</span><b>اتصالات كاش</b></div>
+      <div class="sum-row"><span>وقت الطلب</span><b id="resDate">—</b></div>
+
+      <div class="tsteps">
+        <div class="tstep done" id="ts1"><span class="tdot">✓</span><div><h4>الطلب اتسجل</h4><p>وصلنا بياناتك وصورة التحويل</p></div></div>
+        <div class="tstep dim" id="ts2"><span class="tdot">٢</span><div><h4>مراجعة التحويل</h4><p>بنتأكد إن التحويل مطابق للمبلغ قبل التنفيذ</p></div></div>
+        <div class="tstep dim" id="ts3"><span class="tdot">٣</span><div><h4>بانتظار التنفيذ / قيد التنفيذ</h4><p>بيتغير من لوحة التحكم أول ما التحويل يتأكد</p></div></div>
+        <div class="tstep dim" id="ts4"><span class="tdot">٤</span><div><h4>تم التنفيذ</h4><p>وبيوصلك إشعار على واتساب</p></div></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="summary">
+    <h4>محتاج مساعدة؟</h4>
+    <p class="muted" style="font-size:13px">لو رقم الطلب مش معاك، أو الحالة واقفة، كلمني على واتساب وابعت رقم موبايلك.</p>
+    <a class="btn btn-primary block" href="https://wa.me/201132082640" target="_blank" rel="noopener">واتساب: 01132082640</a>
+    <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:16px">
+      <h4 style="font-size:13.5px;margin-bottom:8px">حالات الطلب</h4>
+      <div class="act">
+        <div class="act-item"><span class="act-ico b">١</span><div><b>بانتظار مراجعة التحويل</b><small>الطلب وصل، وصورة التحويل تحت المراجعة</small></div></div>
+        <div class="act-item"><span class="act-ico a">٢</span><div><b>بانتظار التنفيذ</b><small>التحويل اتأكد، والطلب في الدور</small></div></div>
+        <div class="act-item"><span class="act-ico a">٣</span><div><b>قيد التنفيذ</b><small>بنشتغل على الطلب دلوقتي</small></div></div>
+        <div class="act-item"><span class="act-ico g">٤</span><div><b>تم التنفيذ</b><small>خلص، ووصللك إشعار</small></div></div>
+      </div>
+    </div>
+    <div class="note">مفيش حساب ولا كلمة سر. رقم الطلب + رقم موبايلك بس.</div>
+  </aside>
+
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
