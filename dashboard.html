@@ -39,11 +39,16 @@
   <aside class="side">
     <div class="brand"><span class="mark">م</span><span class="bname">ميديا بوينت<small>لوحة التحكم</small></span></div>
     <nav>
-      <a class="on" href="dashboard.html">الطلبات</a>
-      <a href="index.html">الموقع</a>
-      <a href="order.html">صفحة الطلب</a>
-      <a href="track.html">صفحة التتبع</a>
+      <a class="on" href="#" data-tab="orders">الطلبات</a>
+      <a href="#" data-tab="services">الخدمات والأسعار</a>
+      <a href="#" data-tab="content">محتوى الموقع</a>
+      <a href="#" data-tab="contact">الأرقام والإعدادات</a>
     </nav>
+    <div class="side-links">
+      <a href="index.html" target="_blank">فتح الموقع ↗</a>
+      <a href="order.html" target="_blank">صفحة الطلب ↗</a>
+      <a href="track.html" target="_blank">صفحة التتبع ↗</a>
+    </div>
     <div class="side-foot">
       <span class="av">م</span>
       <div><b>محمود رمضان</b><small>مالك الموقع</small></div>
@@ -54,46 +59,106 @@
 
     <div class="main-top">
       <div>
-        <h1>الطلبات</h1>
-        <p>كل طلب جديد بيظهر هنا في نفس اللحظة، وتغيير الحالة بيظهر للعميل في صفحة التتبع.</p>
+        <h1 id="pageTitle">الطلبات</h1>
+        <p id="pageSub">كل طلب جديد بيظهر هنا في نفس اللحظة، وتغيير الحالة بيظهر للعميل في صفحة التتبع.</p>
       </div>
       <div class="top-tools">
         <a class="btn btn-ghost sm" href="#" id="logout">خروج</a>
       </div>
     </div>
 
-    <div class="stats">
-      <div class="stat"><div class="lbl">إجمالي الطلبات</div><div class="num" id="sTotal">—</div></div>
-      <div class="stat"><div class="lbl">بانتظار مراجعة التحويل</div><div class="num" id="sNew">—</div><div class="delta warn">محتاجة تصرف</div></div>
-      <div class="stat"><div class="lbl">بانتظار التنفيذ / قيد التنفيذ</div><div class="num" id="sRun">—</div></div>
-      <div class="stat"><div class="lbl">تم التنفيذ</div><div class="num" id="sDone">—</div></div>
-      <div class="stat"><div class="lbl">إجمالي التحصيل</div><div class="num" id="sMoney">—</div></div>
-    </div>
-
-    <section class="box">
-      <div class="box-h"><h3>آخر الطلبات</h3><span class="soft" style="font-size:12px">غيّر الحالة من القايمة على يمين كل طلب</span></div>
-      <div style="overflow-x:auto">
-        <table class="tbl dash-tbl">
-          <thead>
-            <tr><th>#</th><th>العميل</th><th>الخدمة</th><th>الإجمالي</th><th>التحويل</th><th>الحالة</th><th>الوقت</th><th>تغيير الحالة</th></tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
+    <!-- الطلبات -->
+    <section class="tab-panel" data-panel="orders">
+      <div class="stats">
+        <div class="stat"><div class="lbl">إجمالي الطلبات</div><div class="num" id="sTotal">—</div></div>
+        <div class="stat"><div class="lbl">بانتظار مراجعة التحويل</div><div class="num" id="sNew">—</div><div class="delta warn">محتاجة تصرف</div></div>
+        <div class="stat"><div class="lbl">بانتظار التنفيذ / قيد التنفيذ</div><div class="num" id="sRun">—</div></div>
+        <div class="stat"><div class="lbl">تم التنفيذ</div><div class="num" id="sDone">—</div></div>
+        <div class="stat"><div class="lbl">إجمالي التحصيل</div><div class="num" id="sMoney">—</div></div>
       </div>
+
+      <section class="box">
+        <div class="box-h"><h3>آخر الطلبات</h3><span class="soft" style="font-size:12px">غيّر الحالة من القايمة على يمين كل طلب</span></div>
+        <div style="overflow-x:auto">
+          <table class="tbl dash-tbl">
+            <thead>
+              <tr><th>#</th><th>العميل</th><th>الخدمة</th><th>الإجمالي</th><th>التحويل</th><th>الحالة</th><th>الوقت</th><th>تغيير الحالة</th><th></th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
     </section>
 
-    <section class="box" style="margin-top:16px">
-      <div class="box-h"><h3>الخدمات والأسعار</h3><span class="soft" style="font-size:12px">غيّر السعر ودوس حفظ — بيظهر على صفحة الطلب فوراً</span></div>
-      <table class="tbl dash-tbl">
-        <thead><tr><th>الخدمة</th><th>السعر (ج.م)</th><th></th></tr></thead>
-        <tbody id="svcRows"></tbody>
-      </table>
+    <!-- الخدمات -->
+    <section class="tab-panel hidden" data-panel="services">
+      <section class="box">
+        <div class="box-h"><h3>الخدمات</h3><span class="soft" style="font-size:12px">أي تعديل هنا بيظهر على الموقع فوراً</span></div>
+        <div class="svc-cards" id="svcCards"></div>
+        <div class="add-svc">
+          <h4>أضف خدمة جديدة</h4>
+          <div class="form">
+            <div class="field"><label>اسم الخدمة</label><input class="inp" id="newName" placeholder="مثال: إدارة صفحة فيسبوك"></div>
+            <div class="field"><label>السعر (ج.م)</label><input class="inp" id="newPrice" inputmode="numeric" placeholder="1000"></div>
+            <div class="field"><label>الوحدة</label><input class="inp" id="newUnit" placeholder="للشهر / للحملة / للبيزنس"></div>
+            <div class="field"><label>الوصف</label><input class="inp" id="newDesc" placeholder="سطرين عن الخدمة"></div>
+            <div class="field"><label>الأيقونة</label><select class="inp" id="newIcon"></select></div>
+            <div class="field"><label>شريط صغير (اختياري)</label><input class="inp" id="newBadge" placeholder="الأكثر طلباً"></div>
+          </div>
+          <button class="btn btn-primary sm" id="addSvc">أضف الخدمة</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- محتوى الموقع -->
+    <section class="tab-panel hidden" data-panel="content">
+      <section class="box">
+        <div class="box-h"><h3>أول حاجة العميل بيشوفها</h3><span class="soft" style="font-size:12px">العنوان الرئيسي والنص تحته</span></div>
+        <div class="form" id="formHero"></div>
+      </section>
+
+      <section class="box" style="margin-top:16px">
+        <div class="box-h"><h3>شريط إعلان فوق الموقع</h3><span class="soft" style="font-size:12px">زي: خصم ٢٠٪ على الاشتراكات النهاردة</span></div>
+        <div class="form" id="formAnnounce"></div>
+      </section>
+
+      <section class="box" style="margin-top:16px">
+        <div class="box-h"><h3>عناوين الأقسام</h3><span class="soft" style="font-size:12px">العنوان والسطر اللي تحته في كل قسم</span></div>
+        <div id="formSections"></div>
+      </section>
+
+      <section class="box" style="margin-top:16px">
+        <div class="box-h"><h3>الأسئلة الشائعة</h3><span class="soft" style="font-size:12px">أضف أو امسح سؤال</span></div>
+        <div id="faqEditor"></div>
+        <button class="btn btn-ghost sm" id="addFaq">+ أضف سؤال</button>
+      </section>
+
+      <section class="box" style="margin-top:16px">
+        <div class="box-h"><h3>المجالات الممنوعة</h3><span class="soft" style="font-size:12px">القايمة اللي في قسم الشروط</span></div>
+        <div id="rulesEditor"></div>
+        <button class="btn btn-ghost sm" id="addRule">+ أضف بند</button>
+      </section>
+
+      <div class="save-bar"><button class="btn btn-primary" id="saveContent">حفظ محتوى الموقع</button><span class="soft" id="contentSaved"></span></div>
+    </section>
+
+    <!-- الأرقام -->
+    <section class="tab-panel hidden" data-panel="contact">
+      <section class="box">
+        <div class="box-h"><h3>الأرقام والدفع</h3><span class="soft" style="font-size:12px">بتتغير في الموقع كله مرة واحدة</span></div>
+        <div class="form" id="formContact"></div>
+      </section>
+      <section class="box" style="margin-top:16px">
+        <div class="box-h"><h3>كود الإحالة</h3><span class="soft" style="font-size:12px">نسبة الخصم لأول طلب بكود إحالة</span></div>
+        <div class="form" id="formReferral"></div>
+      </section>
+      <div class="save-bar"><button class="btn btn-primary" id="saveContact">حفظ الأرقام</button><span class="soft" id="contactSaved"></span></div>
     </section>
 
   </main>
 </div>
 
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>
