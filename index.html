@@ -8,7 +8,9 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="home">
+
+<div class="announce hidden" id="announce"><span id="announceText"></span></div>
 
 <div class="salam">
   <div class="l1">السلام عليكم ورحمة الله وبركاته</div>
@@ -29,7 +31,7 @@
       <a href="track.html">تتبع طلبك</a>
     </nav>
     <div class="bar-cta">
-      <a class="btn btn-ghost" href="https://wa.me/201132082640" target="_blank" rel="noopener">واتساب</a>
+      <a class="btn btn-ghost" href="https://wa.me/201132082640" class="js-wa" target="_blank" rel="noopener">واتساب</a>
       <a class="btn btn-primary" href="order.html">اطلب خدمة</a>
     </div>
   </div>
@@ -38,14 +40,14 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">خدمات رقمية بطلب واحد</span>
-      <h1>إعلانات ممولة، توثيق حسابات، واشتراكات AI — من مكان واحد</h1>
-      <p class="lead">اختار الخدمة من القايمة، اكتب بياناتك، حوّل المبلغ وأرفق صورة التحويل. إحنا نراجع، ننفذ، ونبلغك على واتساب خطوة بخطوة.</p>
+      <span class="eyebrow" id="heroEyebrow">خدمات رقمية بطلب واحد</span>
+      <h1 id="heroTitle">إعلانات ممولة، توثيق حسابات، واشتراكات AI — من مكان واحد</h1>
+      <p class="lead" id="heroLead">اختار الخدمة من القايمة، اكتب بياناتك، حوّل المبلغ وأرفق صورة التحويل. إحنا نراجع، ننفذ، ونبلغك على واتساب خطوة بخطوة.</p>
       <div class="hero-actions">
         <a class="btn btn-primary lg" href="order.html">اطلب خدمتك الآن</a>
         <a class="btn btn-ghost lg" href="#services">شوف الخدمات والأسعار</a>
       </div>
-      <div class="chips">
+      <div class="chips" id="heroChips">
         <span class="chip"><span class="dot"></span> مراجعة كل تحويل قبل التنفيذ</span>
         <span class="chip"><span class="dot"></span> تنفيذ ٢٤–٤٨ ساعة</span>
         <span class="chip"><span class="dot"></span> متابعة على واتساب</span>
@@ -72,54 +74,10 @@
 <section class="section" id="services">
   <div class="wrap">
     <div class="sec-head">
-      <h2>الخدمات</h2>
-      <p>اختار الخدمة اللي محتاجها واعرف سعرها قبل ما تطلب. الأسعار قابلة للتعديل حسب حجم الشغل.</p>
+      <h2 data-sec="services.title">الخدمات</h2>
+      <p data-sec="services.sub">اختار الخدمة اللي محتاجها واعرف سعرها قبل ما تطلب. الأسعار قابلة للتعديل حسب حجم الشغل.</p>
     </div>
-    <div class="grid-3">
-
-      <article class="card svc">
-        <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/></svg></span>
-        <h3>إدارة إعلانات ممولة</h3>
-        <p>تجهيز الحملة على ميتا أو تيك توك: الاستهداف، الميزانية، المحتوى، والمتابعة اليومية مع تقرير أرقام.</p>
-        <div class="svc-foot"><span class="price">من ١٬٥٠٠ ج.م<small>للحملة</small></span><span style="display:flex;gap:12px"><a class="link" href="#ads">إزاي بنشتغل</a><a class="link" href="order.html">اطلب →</a></span></div>
-      </article>
-
-      <article class="card svc">
-        <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.5-7 9-4-1.5-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <h3>توثيق بيزنس بالأوراق</h3>
-        <p>توثيق بيزنس مانجر وصفحة الشركة بسجل تجاري وبطاقة ضريبية وإثبات عنوان — مستندات حقيقية بس.</p>
-        <div class="svc-foot"><span class="price">من ٢٬٠٠٠ ج.م<small>للبيزنس</small></span><a class="link" href="order.html">اطلب →</a></div>
-      </article>
-
-      <article class="card svc">
-        <span class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9 15.5L8 21l4-2 4 2-1-5.5"/><path d="M10 10l1.5 1.5L14 9"/></svg></span>
-        <h3>توثيق حساب إعلاني</h3>
-        <p>تجهيز حساب الإعلانات وربطه بالبيزنس، وتقديم الأوراق المطلوبة لفك أي تعليق أو حظر.</p>
-        <div class="svc-foot"><span class="price">من ١٬٢٠٠ ج.م<small>للحساب</small></span><a class="link" href="order.html">اطلب →</a></div>
-      </article>
-
-      <article class="card svc">
-        <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg></span>
-        <h3>توثيق محفظة أعمال</h3>
-        <p>تجمع شغلك في محفظة موثقة: الشغل باسمك، وأي عميل يقدر يتأكد إنه من تنفيذك فعلاً.</p>
-        <div class="svc-foot"><span class="price">من ٨٠٠ ج.م<small>للمحفظة</small></span><a class="link" href="order.html">اطلب →</a></div>
-      </article>
-
-      <article class="card svc">
-        <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9.5l-4.2 1.9L12 16l-1.8-4.6L6 9.5l4.2-1.9L12 3z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15z"/></svg></span>
-        <h3>اشتراكات الذكاء الاصطناعي</h3>
-        <p>ChatGPT Plus، Claude، Midjourney، ElevenLabs وغيرها — بسعر أقل من الاشتراك المباشر، وتكتب الاشتراك بيستخدم في إيه.</p>
-        <div class="svc-foot"><span class="price">من ٦٥٠ ج.م<small>للشهر</small></span><a class="link" href="order.html">اطلب →</a></div>
-      </article>
-
-      <article class="card svc">
-        <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h3"/></svg></span>
-        <h3>الدفع بالنيابة — ميزانية إعلان</h3>
-        <p>مش معاك بطاقة تشحن بيها حساب الإعلانات؟ بنشحن أو بندفع ميزانية حملتك بدالك على ميتا أو تيك توك، وانت بتحوّل المبلغ + الرسوم.</p>
-        <div class="svc-foot"><span class="price">من ٣٠٠ ج.م<small> + الميزانية</small></span><span style="display:flex;gap:12px"><a class="link" href="#payfull">إزاي بتشتغل</a><a class="link" href="order.html">اطلب →</a></span></div>
-      </article>
-
-    </div>
+    <div class="grid-3" id="svcGrid"></div>
     <div class="addstrip">
       <span>الخدمات بتزيد كل فترة، والموقع مبني إننا نضيف خدمات جديدة عليه من غير ما نبدأ من الأول. اللي محتاجه مش في القايمة؟ <b>كلمني على واتساب</b>.</span>
       <a class="btn btn-ghost sm" href="#">اقترح خدمة</a>
@@ -130,8 +88,8 @@
 <section class="section alt" id="how">
   <div class="wrap">
     <div class="sec-head">
-      <h2>الطلب بيمشي إزاي</h2>
-      <p>أربع خطوات بس، وكل خطوة بتوصلك رسالة على واتساب.</p>
+      <h2 data-sec="how.title">الطلب بيمشي إزاي</h2>
+      <p data-sec="how.sub">أربع خطوات بس، وكل خطوة بتوصلك رسالة على واتساب.</p>
     </div>
     <div class="steps">
       <div class="step"><div class="step-n">١</div><h4>اختار الخدمة</h4><p>من القايمة، من غير ما تكتب أي حاجة. السعر بيظهر لك فوراً.</p></div>
@@ -146,8 +104,8 @@
 <section class="section" id="ads">
   <div class="wrap">
     <div class="sec-head">
-      <h2>إدارة إعلانات ممولة — إزاي بنشتغل؟</h2>
-      <p>طريقتين للشغل، وانت تختار اللي يريحك. الأرقام اللي تحت أمثلة، وبنكتب المتفق عليه قبل ما نبدأ.</p>
+      <h2 data-sec="ads.title">إدارة إعلانات ممولة — إزاي بنشتغل؟</h2>
+      <p data-sec="ads.sub">طريقتين للشغل، وانت تختار اللي يريحك. الأرقام اللي تحت أمثلة، وبنكتب المتفق عليه قبل ما نبدأ.</p>
     </div>
 
     <div class="ads-grid">
@@ -188,7 +146,7 @@
 <section class="section alt" id="payfull">
   <div class="wrap">
     <div class="sec-head">
-      <h2>الدفع بالنيابة — ميزانية إعلان، إزاي بنشتغل؟</h2>
+      <h2 data-sec="payfull.title">الدفع بالنيابة — ميزانية إعلان، إزاي بنشتغل؟</h2>
       <p>مش معاك بطاقة تشحن بيها حساب الإعلانات؟ بندفع ميزانية الحملة بدالك، وانت بتحوّل المبلغ ورسوم الخدمة. الأرقام تحت أمثلة وبتتفق عليها قبل ما نبدأ.</p>
     </div>
 
@@ -230,15 +188,10 @@
   <div class="wrap">
     <div class="notice">
       <div>
-        <h3>⚠ ممنوع تنفيذ إعلانات ممولة للمجالات دي</h3>
-        <p>بنراجع كل طلب قبل التنفيذ. أي طلب مخالف للقايمة دي بيترفض، والمبلغ بيترد كامل. وخدمات التوثيق كلها بأوراق ومستندات حقيقية بس — مفيش توثيق بمستندات مش بتاعتك.</p>
+        <h3><span id="rulesTitle">ممنوع تنفيذ إعلانات ممولة للمجالات دي</span></h3>
+        <p id="rulesText">بنراجع كل طلب قبل التنفيذ. أي طلب مخالف للقايمة دي بيترفض، والمبلغ بيترد كامل. وخدمات التوثيق كلها بأوراق ومستندات حقيقية بس — مفيش توثيق بمستندات مش بتاعتك.</p>
       </div>
-      <ul>
-        <li>الأغاني والموسيقى</li>
-        <li>أي محتوى فيه لحن</li>
-        <li>أي محتوى نسائي</li>
-        <li>أي محتوى مخالف لسياسات ميتا وتيك توك</li>
-      </ul>
+      <ul id="rulesList"></ul>
     </div>
   </div>
 </section>
@@ -248,8 +201,8 @@
   <div class="wrap">
     <div class="refcard">
       <div class="ref-head">
-        <h3>كود الإحالة</h3>
-        <p>اطلب مرة، وخد كودك، وشاركه مع أصحابك. أي حد يكتب الكود في أول طلب ليه بياخد خصم ١٥٪ على أي خدمة.</p>
+        <h3 data-sec="referral.title">كود الإحالة</h3>
+        <p data-sec="referral.sub">اطلب مرة، وخد كودك، وشاركه مع أصحابك. أي حد يكتب الكود في أول طلب ليه بياخد خصم ١٥٪ على أي خدمة.</p>
       </div>
       <div class="ref-steps">
         <div class="ref-item"><span class="ph-n">١</span><div><b>بتاخد كودك</b><p>بعد أول طلب، الكود بيظهرلك في صفحة تتبع الطلب.</p></div></div>
@@ -261,12 +214,8 @@
 </section>
 <section class="section alt">
   <div class="wrap">
-    <div class="sec-head"><h2>أسئلة شائعة</h2></div>
-    <div class="faq">
-      <div class="q"><b>الدفع إزاي؟</b><p>اتصالات كاش دلوقتي، وطرق دفع تانية هتتضاف بعدين. بتحوّل، وبتكتب رقم اللي حوّلت منه، وترفع صورة التحويل مع الطلب.</p></div>
-      <div class="q"><b>الطلب بياخد قد إيه؟</b><p>المراجعة بتتم في نفس اليوم، والتنفيذ من ٢٤ لـ ٤٨ ساعة حسب الخدمة، والاشتراكات غالباً أسرع.</p></div>
-      <div class="q"><b>بتتابع طلبي إزاي؟</b><p>برقم الطلب ورقم موبايلك، من غير أي حساب ولا تسجيل دخول. والحالة بتتحدث أول ما تتغير، وبيجيلك إشعار على واتساب.</p></div>
-    </div>
+    <div class="sec-head"><h2 data-sec="faq.title">أسئلة شائعة</h2></div>
+    <div class="faq" id="faqList"></div>
   </div>
 </section>
 
@@ -274,11 +223,13 @@
   <div class="wrap foot-grid">
     <div class="brand"><span class="mark">م</span><span class="bname">ميديا بوينت<small>إعلانات · توثيق · اشتراكات</small></span></div>
     <div style="text-align:left">
-      <div style="font-weight:700;font-size:13.5px">للتواصل: ٠١١٣٢٠٨٢٦٤٠</div>
-      <p>اتصالات كاش دلوقتي · طرق دفع تانية قريب — من ٩ص لـ ١١م</p>
+      <div style="font-weight:700;font-size:13.5px" id="footPhone">للتواصل: ٠١١٣٢٠٨٢٦٤٠</div>
+      <p id="footNote">اتصالات كاش دلوقتي · طرق دفع تانية قريب — من ٩ص لـ ١١م</p>
     </div>
   </div>
 </footer>
 
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
