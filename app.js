@@ -113,17 +113,35 @@
 
     const grid = $('#svcGrid');
     if (grid) {
-      if (!SERVICES_LIST.length) grid.innerHTML = '<div class="soft">مفيش خدمات منشورة دلوقتي.</div>';
-      else grid.innerHTML = SERVICES_LIST.map(s => {
-        const ico = ICONS[s.icon] || ICONS.spark;
-        return '<article class="card svc">'
-          + (s.badge ? '<span class="svc-badge">' + esc(s.badge) + '</span>' : '')
-          + '<span class="svc-ico"><svg viewBox="0 0 24 24">' + ico + '</svg></span>'
-          + '<h3>' + esc(s.name) + '</h3>'
-          + '<p>' + esc(s.desc) + '</p>'
-          + '<div class="svc-foot"><span class="price">من ' + money(s.price) + (s.unit ? '<small>' + esc(s.unit) + '</small>' : '') + '</span>'
-          + '<a class="link" href="order.html">اطلب →</a></div></article>';
-      }).join('');
+      const CATS = { ads: 'إعلانات', adacc: 'إعلانات', pay: 'دفع بالنيابة', biz: 'توثيق', portfolio: 'أعمال', ai: 'اشتراكات' };
+      SERVICES_LIST.forEach(s => { s.cat = CATS[s.id] || 'أخرى'; });
+      const cats = ['الكل'].concat(Array.from(new Set(SERVICES_LIST.map(s => s.cat))));
+      let curCat = 'الكل', q = '';
+      const bar = $('#svcBar');
+      const draw = () => {
+        const list = SERVICES_LIST.filter(s => (curCat === 'الكل' || s.cat === curCat) && (!q || (s.name + ' ' + s.desc).includes(q)));
+        if (!list.length) { grid.innerHTML = '<div class="soft">مفيش خدمات بالشكل ده. جرّب كلمة تانية.</div>'; return; }
+        grid.innerHTML = list.map(s => {
+          const ico = ICONS[s.icon] || ICONS.spark;
+          return '<article class="card svc">'
+            + (s.badge ? '<span class="svc-badge">' + esc(s.badge) + '</span>' : '')
+            + '<span class="svc-ico"><svg viewBox="0 0 24 24">' + ico + '</svg></span>'
+            + '<span class="svc-cat">' + esc(s.cat) + '</span>'
+            + '<h3>' + esc(s.name) + '</h3>'
+            + '<p>' + esc(s.desc) + '</p>'
+            + '<div class="svc-foot"><span class="price">من ' + money(s.price) + (s.unit ? '<small>' + esc(s.unit) + '</small>' : '') + '</span>'
+            + '<a class="btn btn-primary sm" href="order.html">اطلب</a></div></article>';
+        }).join('');
+      };
+      if (bar) {
+        bar.innerHTML = '<div class="svc-tabs">' + cats.map((c, i) => '<button type="button" class="svc-tab' + (i ? '' : ' on') + '">' + esc(c) + '</button>').join('') + '</div>'
+          + '<input class="svc-search" id="svcQ" type="search" placeholder="ابحث عن خدمة...">';
+        bar.querySelectorAll('.svc-tab').forEach(b => b.onclick = () => {
+          bar.querySelectorAll('.svc-tab').forEach(x => x.classList.remove('on')); b.classList.add('on'); curCat = b.textContent; draw();
+        });
+        $('#svcQ').oninput = e => { q = e.target.value.trim(); draw(); };
+      }
+      if (!SERVICES_LIST.length) grid.innerHTML = '<div class="soft">مفيش خدمات منشورة دلوقتي.</div>'; else draw();
     }
 
     const faqBox = $('#faqList');
