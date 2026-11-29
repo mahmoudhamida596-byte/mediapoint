@@ -67,7 +67,7 @@
         <div class="field full">
           <label>كود الخصم / كود إحالة (اختياري)</label>
           <input class="inp" id="referral" placeholder="MR-1042">
-          <span class="hint">لو حد دلك على الموقع، اكتب كوده وهتاخد خصم ١٥٪ على الطلب</span>
+          <span class="hint" id="refHint">لو حد دلك على الموقع، اكتب كوده وهتاخد خصم ١٥٪ على الطلب</span>
         </div>
       </div>
       <div class="note">بإرسال الطلب أنت موافق على إن الطلبات المخالفة للشروط (أغاني وموسيقى ومحتوى نسائي) بتترفض والمبلغ بيترد كامل.</div>
@@ -135,7 +135,7 @@
     <h4>ملخص الطلب</h4>
     <div class="sum-row"><span>الخدمة</span><b id="sumService">—</b></div>
     <div class="sum-row"><span>سعر الخدمة</span><b id="sumPrice">—</b></div>
-    <div class="sum-row"><span>خصم كود الإحالة (١٥٪)</span><b id="sumDisc" style="color:var(--accent-d)">—</b></div>
+    <div class="sum-row"><span id="discLabel">خصم كود الإحالة (١٥٪)</span><b id="sumDisc" style="color:var(--accent-d)">—</b></div>
     <div class="sum-total"><span>الإجمالي</span><b id="sumTotal">—</b></div>
     <div class="note">الطلب مش بيتنفذ غير بعد مراجعة صورة التحويل. هتقدر تتابع حالة الطلب برقمه.</div>
   </aside>
