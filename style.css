@@ -492,7 +492,7 @@ body{overflow-x:hidden}
 
 /* ---------- service card badge ---------- */
 .svc{position:relative}
-.svc-badge{position:absolute;top:14px;left:14px;background:#EAF7F1;color:var(--accent-d);border:1px solid #BFE6D6;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.svc .svc-badge{position:absolute;top:14px;left:14px;background:#EAF7F1;color:var(--accent-d);border:1px solid #BFE6D6;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
 
 /* ---------- dashboard editors ---------- */
 .ta{min-height:62px;resize:vertical;line-height:1.7;font-family:inherit}
