@@ -289,6 +289,22 @@
     $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  /* ---------- login link lands on any page: carry it to the dashboard ---------- */
+  (function carryLoginLink() {
+    try {
+      const h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+      const page = (document.body.dataset.page || '');
+      if (h.get('access_token') && page !== 'dash') {
+        location.replace('dashboard.html' + location.hash);
+        return;
+      }
+      if (h.get('error_description') && page === 'dash') {
+        history.replaceState(null, '', location.pathname);
+        setTimeout(() => toast('اللينك ده انتهت صلاحيته — اطلب واحد جديد', 'bad'), 400);
+      }
+    } catch (e) {}
+  })();
+
   /* ---------- dashboard ---------- */
   function initDash() {
     let DASH_SESSION = null;
@@ -328,7 +344,8 @@
       if (MOCK) return toast('وضع تجريبي — اللينك بيتبعت بعد ربط قاعدة البيانات', 'bad');
       otpBtn.disabled = true; otpBtn.textContent = 'بنبعت…';
       try {
-        await api('/auth/v1/otp', { method: 'POST', body: { email: email }, token: CFG.key });
+        const back = location.origin + location.pathname.replace(/[^/]*$/, '') + 'dashboard.html';
+        await api('/auth/v1/otp?redirect_to=' + encodeURIComponent(back), { method: 'POST', body: { email: email }, token: CFG.key });
         toast('بعتنالك لينك دخول على الإيميل — افتحه من نفس الجهاز');
       } catch (e) { toast(e.message || 'مش قادر يبعت اللينك', 'bad'); }
       otpBtn.disabled = false; otpBtn.textContent = 'ابعتلي لينك دخول على الإيميل';
