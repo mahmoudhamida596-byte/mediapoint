@@ -536,3 +536,23 @@ body{overflow-x:hidden}
   .mtabs .mtab.on{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
   .main-top h1{font-size:22px}
 }
+
+/* v6 services panel */
+.svc-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.svc-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.svc-tab{border:0;background:#F3F6F9;color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer}
+.svc-tab.on{background:var(--accent);color:#fff}
+.svc-search{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-size:13.5px;min-width:200px;background:#FAFBFC}
+.svc-cat{font-size:11.5px;color:var(--soft);font-weight:700}
+.svc{border-top:3px solid var(--accent-s)}
+.svc:hover{border-top-color:var(--accent);box-shadow:0 8px 24px rgba(15,30,50,.07)}
+.svc .btn.sm{padding:7px 18px;font-size:13px}
+@media(max-width:640px){.svc-search{width:100%}.svc-tabs{overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:4px}.svc-tab{white-space:nowrap}}
+/* v6 dashboard polish */
+.stat{border-top:3px solid var(--accent-s);box-shadow:0 1px 2px rgba(15,30,50,.04)}
+.stat:nth-child(2){border-top-color:#F2C46B}
+.stat:nth-child(4){border-top-color:var(--accent)}
+.stat .num{font-size:26px}
+.side nav a{padding:11px 14px}
+.side nav a.on{box-shadow:inset -3px 0 0 var(--accent)}
+.main{background:#F6F8FA}
