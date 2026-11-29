@@ -87,7 +87,7 @@ small{font-size:12.5px}
 .svc p{color:var(--muted);font-size:13.5px;line-height:1.75;flex:1}
 .svc-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
 .price{font-weight:800;font-size:15px}
-.price small{font-weight:600;color:var(--soft);font-size:11.5px}
+.price small{display:block;font-weight:600;color:var(--soft);font-size:11.5px;margin-top:1px}
 .link{color:var(--accent-d);font-weight:700;font-size:13px}
 
 /* steps */
@@ -485,3 +485,43 @@ body{overflow-x:hidden}
 .upload b{font-size:13.5px;display:block}
 .upload small{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
 .file-row{margin-top:9px;font-size:12px;font-weight:700;color:var(--accent-d);background:var(--accent-s);border-radius:9px;padding:8px 12px}
+
+/* ---------- announcement bar ---------- */
+.announce{background:var(--accent-d);color:#fff;text-align:center;font-weight:700;font-size:13.5px;padding:9px 14px}
+.announce.hidden{display:none}
+
+/* ---------- service card badge ---------- */
+.svc{position:relative}
+.svc-badge{position:absolute;top:14px;left:14px;background:#EAF7F1;color:var(--accent-d);border:1px solid #BFE6D6;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+
+/* ---------- dashboard editors ---------- */
+.ta{min-height:62px;resize:vertical;line-height:1.7;font-family:inherit}
+.check{display:flex;align-items:center;gap:9px;font-weight:700;font-size:13.5px}
+.check input{width:18px;height:18px;accent-color:var(--accent-d)}
+.edit-row{display:grid;grid-template-columns:1fr 1.6fr auto;gap:10px;align-items:start;margin-bottom:10px}
+.edit-row.one{grid-template-columns:1fr auto}
+.add-svc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.add-svc h4{font-size:14.5px;margin:0 0 12px}
+.save-bar{display:flex;align-items:center;gap:14px;margin:18px 0 40px}
+.svc-tbl input.inp,.svc-tbl select.inp{height:36px;padding:4px 9px;font-size:12.5px;min-width:70px}
+.svc-tbl td{padding:7px 8px;vertical-align:middle}
+.side-links{display:flex;flex-direction:column;gap:8px;padding:14px 18px;border-top:1px solid var(--line);margin-top:8px}
+.side-links a{font-size:12.5px;color:var(--muted);text-decoration:none}
+.side-links a:hover{color:var(--accent-d)}
+@media(max-width:820px){
+  .edit-row{grid-template-columns:1fr;}
+  .edit-row.one{grid-template-columns:1fr auto}
+}
+
+/* ---------- services editor cards ---------- */
+.svc-cards{display:grid;gap:12px}
+.svc-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.svc-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:9px}
+.svc-card .row.one{grid-template-columns:1fr}
+.svc-card .row.three{grid-template-columns:1fr 1fr 1fr}
+.svc-card label{display:block;font-size:11.5px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.svc-card .inp{height:38px;font-size:13px;padding:5px 10px;width:100%}
+.svc-card .acts{display:flex;gap:8px;justify-content:flex-start;margin-top:4px;align-items:center}
+.svc-card .acts .grow{flex:1}
+.svc-card .on-off{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--soft)}
+@media(max-width:560px){.svc-card .row,.svc-card .row.three{grid-template-columns:1fr}}
