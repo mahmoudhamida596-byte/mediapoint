@@ -7,7 +7,7 @@
 <title>لوحة التحكم — ميديا بوينت</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11"><link rel="stylesheet" href="dash2.css?v=1">
 </head>
 <body class="app" data-page="dash">
 
@@ -41,7 +41,9 @@
     <div class="brand"><span class="mark">م</span><span class="bname"><b class="en">MediaPoint</b>ميديا بوينت<small>لوحة التحكم</small></span></div>
     <nav>
       <a class="on" href="#" data-tab="orders">الطلبات</a>
+      <a href="#" data-tab="customers">العملاء</a>
       <a href="#" data-tab="services">الخدمات والأسعار</a>
+      <a href="#" class="soon" aria-disabled="true" onclick="return false">الكوبونات <small>قريبًا</small></a>
       <a href="#" data-tab="content">محتوى الموقع</a>
       <a href="#" data-tab="contact">الأرقام والإعدادات</a>
     </nav>
@@ -60,7 +62,9 @@
 
     <nav class="mtabs" id="mtabs">
       <button class="mtab on" data-tab="orders">الطلبات</button>
+      <button class="mtab" data-tab="customers">العملاء</button>
       <button class="mtab" data-tab="services">الخدمات والأسعار</button>
+      
       <button class="mtab" data-tab="content">محتوى الموقع</button>
       <button class="mtab" data-tab="contact">الأرقام</button>
     </nav>
@@ -103,24 +107,68 @@
       </section>
     </section>
 
+    <!-- العملاء -->
+    <section class="tab-panel hidden" data-panel="customers">
+      <section class="box">
+        <div class="box-h"><h3>العملاء</h3><span class="soft" style="font-size:12px">متجمعين من الطلبات حسب رقم الموبايل</span></div>
+        <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>الاسم</th><th>الموبايل</th><th>عدد الطلبات</th><th>إجمالي الدفع</th><th>آخر طلب</th></tr></thead><tbody id="custRows"></tbody></table></div>
+      </section>
+    </section>
+
+    <!-- الكوبونات -->
+    <section class="tab-panel hidden" data-panel="coupons">
+      <section class="box">
+        <div class="box-h"><h3>كوبونات الخصم</h3><span class="soft" style="font-size:12px">العميل بيكتب الكود في خانة كود الخصم في صفحة الطلب</span></div>
+        <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>الكود</th><th>الخصم</th><th>الاستخدام</th><th>ينتهي</th><th>الحالة</th><th></th></tr></thead><tbody id="cpRows"></tbody></table></div>
+        <div class="add-svc">
+          <h4>أضف كوبون</h4>
+          <div class="form">
+            <div class="field"><label>الكود (حروف إنجليزي وأرقام)</label><input class="inp" id="cpCode" placeholder="WELCOME10" style="direction:ltr;text-align:right"></div>
+            <div class="field"><label>نسبة الخصم ٪</label><input class="inp" id="cpPct" inputmode="numeric" placeholder="10"></div>
+            <div class="field"><label>أقصى عدد استخدامات (اختياري)</label><input class="inp" id="cpMax" inputmode="numeric" placeholder="50"></div>
+            <div class="field"><label>تاريخ الانتهاء (اختياري)</label><input class="inp" id="cpExp" type="date"></div>
+          </div>
+          <button class="btn btn-primary sm" id="cpAdd">أضف الكوبون</button>
+        </div>
+      </section>
+    </section>
+
     <!-- الخدمات -->
     <section class="tab-panel hidden" data-panel="services">
       <section class="box">
-        <div class="box-h"><h3>الخدمات</h3><span class="soft" style="font-size:12px">أي تعديل هنا بيظهر على الموقع فوراً</span></div>
-        <div class="svc-cards" id="svcCards"></div>
-        <div class="add-svc">
-          <h4>أضف خدمة جديدة</h4>
-          <div class="form">
-            <div class="field"><label>اسم الخدمة</label><input class="inp" id="newName" placeholder="مثال: إدارة صفحة فيسبوك"></div>
-            <div class="field"><label>السعر (ج.م)</label><input class="inp" id="newPrice" inputmode="numeric" placeholder="1000"></div>
-            <div class="field"><label>الوحدة</label><input class="inp" id="newUnit" placeholder="للشهر / للحملة / للبيزنس"></div>
-            <div class="field"><label>الوصف</label><input class="inp" id="newDesc" placeholder="سطرين عن الخدمة"></div>
-            <div class="field"><label>الأيقونة</label><select class="inp" id="newIcon"></select></div>
-            <div class="field"><label>شريط صغير (اختياري)</label><input class="inp" id="newBadge" placeholder="الأكثر طلباً"></div>
-          </div>
-          <button class="btn btn-primary sm" id="addSvc">أضف الخدمة</button>
+        <div class="box-h"><h3>الخدمات</h3><button class="btn btn-primary sm" id="addSvc">+ خدمة جديدة</button></div>
+        <input class="inp svc-q" id="svcSearch" placeholder="ابحث في الخدمات…">
+        <div class="chips" id="svcViews"></div>
+        <div class="chips" id="svcCats"></div>
+        <div class="svc-list" id="svcCards"></div>
+        <div class="taxo-h"><button class="btn btn-ghost sm" id="taxoBtn">الأقسام والمنصات</button></div>
+        <div class="taxo hidden" id="taxo">
+          <h4>الأقسام</h4><div id="catList"></div>
+          <div class="tx"><input class="inp" id="newCat" placeholder="اسم قسم جديد"><button class="btn btn-primary sm" id="addCat">إضافة</button></div>
+          <h4>المنصات</h4><div id="platList"></div>
+          <div class="tx"><input class="inp" id="newPlat" placeholder="اسم المنصة"><input class="inp" id="newPlatKey" placeholder="معرّف (إنجليزي)" style="direction:ltr"><button class="btn btn-primary sm" id="addPlat">إضافة</button></div>
+          <div class="note">المنصة الجديدة تظهر بأيقونة عامة لحد ما تتضاف أيقونتها في الكود.</div>
         </div>
       </section>
+      <div class="sheet hidden" id="svcEditor"><div class="sheet-c">
+        <div class="box-h"><h3>خدمة</h3><button class="btn btn-ghost sm" id="eClose">إغلاق</button></div>
+        <div class="ed-grid">
+          <div class="field full"><label>اسم الخدمة</label><input class="inp" id="eName"></div>
+          <div class="field full"><label>الوصف</label><input class="inp" id="eDesc"></div>
+          <div class="field"><label>القسم</label><select class="inp" id="eCat"></select></div>
+          <div class="field"><label>المنصة</label><div class="plat-pick"><span id="ePrev"></span><select class="inp" id="ePlat"></select></div></div>
+          <div class="field"><label>السعر (ج.م)، صفر = بالاتفاق</label><input class="inp" id="ePrice" inputmode="decimal"></div>
+          <div class="field"><label>الوحدة</label><input class="inp" id="eUnit" placeholder="للحملة / للشهر"></div>
+          <div class="field"><label>الخصم</label><select class="inp" id="eDT"><option value="none">بدون خصم</option><option value="percent">نسبة ٪</option><option value="fixed">مبلغ ثابت</option></select></div>
+          <div class="field"><label>قيمة الخصم</label><input class="inp" id="eDV" inputmode="decimal"></div>
+          <div class="field full"><label>ينتهي الخصم (اختياري)</label><input class="inp" id="eDE" type="datetime-local"></div>
+          <div class="field"><label>الترتيب</label><input class="inp" id="eSort" inputmode="numeric"></div>
+          <div class="field"><label>ترتيب في الرئيسية</label><input class="inp" id="eHomeSort" inputmode="numeric"></div>
+          <div class="field"><label>شريط صغير</label><input class="inp" id="eBadge" placeholder="الأكثر طلباً"></div>
+          <div class="field checks"><label class="on-off"><input type="checkbox" id="eHome"> تظهر في الرئيسية</label><label class="on-off"><input type="checkbox" id="eActive"> ظاهرة على الموقع</label></div>
+        </div>
+        <div class="acts"><button class="btn btn-primary" id="eSave">حفظ</button><button class="btn btn-ghost" id="eArchive">أرشفة</button></div>
+      </div></div>
     </section>
 
     <!-- محتوى الموقع -->
@@ -165,6 +213,10 @@
         <div class="box-h"><h3>كود الإحالة</h3><span class="soft" style="font-size:12px">نسبة الخصم لأول طلب بكود إحالة</span></div>
         <div class="form" id="formReferral"></div>
       </section>
+      <section class="box" style="margin-top:16px">
+        <div class="box-h"><h3>وضع الصيانة</h3><span class="soft" style="font-size:12px">لو شغّلته الزوار بيشوفوا رسالة بدل الموقع (لوحة التحكم بتفضل شغالة)</span></div>
+        <div class="form" id="formMaint"></div>
+      </section>
       <div class="save-bar"><button class="btn btn-primary" id="saveContact">حفظ الأرقام</button><span class="soft" id="contactSaved"></span></div>
     </section>
 
@@ -172,6 +224,6 @@
 </div>
 
 <script src="config.js?v=5"></script>
-<script src="admin.js?v=10"></script>
+<script src="platforms.js"></script><script src="admin.js?v=11"></script>
 </body>
 </html>
