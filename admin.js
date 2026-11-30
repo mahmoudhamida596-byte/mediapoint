@@ -226,6 +226,16 @@
     $('#sDone').textContent = list.filter(o => o.status === 'done').length;
     const sum = list.filter(o => o.status !== 'rejected').reduce((a, o) => a + Number(o.total || 0), 0);
     $('#sMoney').textContent = money(sum);
+    try {
+      const cb = $('#ordChart');
+      if (cb) {
+        const days = [];
+        for (let i = 6; i >= 0; i--) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i); days.push(d); }
+        const cnt = days.map(d => list.filter(o => { const t = new Date(o.created_at); return t >= d && t < new Date(d.getTime() + 864e5); }).length);
+        const mx = Math.max(1, ...cnt);
+        cb.innerHTML = days.map((d, i) => '<div class="cb"><b>' + cnt[i].toLocaleString('ar-EG') + '</b><i style="height:' + Math.round(cnt[i] / mx * 100) + '%"></i><span>' + d.toLocaleDateString('ar-EG', { weekday: 'short' }) + '</span></div>').join('');
+      }
+    } catch (e) {}
 
     t.querySelectorAll('[data-receipt]').forEach(a => {
       a.addEventListener('click', async ev => {
