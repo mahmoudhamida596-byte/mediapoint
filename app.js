@@ -60,6 +60,15 @@
   }
 
   /* brand, contact numbers and the announcement bar on every page */
+  function applyMaintenance() {
+    const m = st('maintenance', {});
+    if (!m || !m.on || document.body.dataset.page === 'dash' || document.body.classList.contains('app')) return;
+    const o = document.createElement('div');
+    o.className = 'maint';
+    o.innerHTML = '<div class="maint-card"><span class="mark">م</span><h2>الموقع في صيانة دلوقتي</h2><p></p></div>';
+    o.querySelector('p').textContent = m.text || 'بنظبط شوية حاجات ونرجعلك قريب. تقدر تكلمنا على واتساب.';
+    document.body.appendChild(o);
+  }
   function applyChrome() {
     const name = st('brand.name', 'ميديا بوينت'), tag = st('brand.tagline', ''), mark = st('brand.mark', 'م');
     $$('.bname').forEach(el => {
@@ -95,7 +104,7 @@
   async function initHome() {
     await loadSettings();
     await loadServices();
-    applyChrome();
+    applyChrome(); applyMaintenance();
 
     const setTxt = (sel, v) => { const el = $(sel); if (el && v) el.textContent = v; };
     setTxt('#heroEyebrow', st('hero.eyebrow', ''));
@@ -115,20 +124,22 @@
     const grid = $('#svcGrid');
     if (grid) {
       const CATS = { ads: 'إعلانات', adacc: 'إعلانات', pay: 'دفع بالنيابة', biz: 'توثيق', portfolio: 'أعمال', ai: 'اشتراكات' };
-      SERVICES_LIST.forEach(s => { s.cat = CATS[s.id] || 'أخرى'; });
-      const cats = ['الكل'].concat(Array.from(new Set(SERVICES_LIST.map(s => s.cat))));
+      SERVICES_LIST.forEach(s => { if (!s.cat) s.cat = CATS[s.id] || 'أخرى'; });
+      const HOME = SERVICES_LIST.filter(s => s.showHome !== false).sort((a, b) => (a.homeSort || 0) - (b.homeSort || 0) || (a.sort || 0) - (b.sort || 0));
+      const present = Array.from(new Set(HOME.map(s => s.cat)));
+      const cats = ['الكل'].concat(CAT_ORDER.filter(c => present.indexOf(c) >= 0), present.filter(c => CAT_ORDER.indexOf(c) < 0));
       let curCat = 'الكل', q = '';
       const bar = $('#svcBar');
       const draw = () => {
-        const list = SERVICES_LIST.filter(s => (curCat === 'الكل' || s.cat === curCat) && (!q || (s.name + ' ' + s.desc).includes(q)));
+        const list = HOME.filter(s => (curCat === 'الكل' || s.cat === curCat) && (!q || (s.name + ' ' + s.desc).includes(q)));
         if (!list.length) { grid.innerHTML = '<div class="soft">مفيش خدمات بالشكل ده. جرّب كلمة تانية.</div>'; return; }
         const groups = [];
         list.forEach(s => { let g = groups.find(x => x.cat === s.cat); if (!g) groups.push(g = { cat: s.cat, items: [] }); g.items.push(s); });
         let n = 0;
         grid.innerHTML = groups.map(g => '<div class="svc-grp"><div class="svc-grp-h"><span class="grp-ico"><svg viewBox="0 0 24 24">' + (ICONS[g.items[0].icon] || ICONS.spark) + '</svg></span>' + esc(g.cat) + '</div><div class="svc-cardgrid">'
-          + g.items.map(s => '<div class="scard"><div class="scard-t"><b>' + esc(s.name) + '</b>' + (s.badge ? '<span class="svc-badge-i">' + esc(s.badge) + '</span>' : '') + '</div>'
+          + g.items.map(s => '<div class="scard"><div class="scard-t">' + pico(s, 38) + '<b>' + esc(s.name) + '</b>' + (s.badge ? '<span class="svc-badge-i">' + esc(s.badge) + '</span>' : '') + '</div>'
             + '<p class="scard-d">' + esc(s.desc || 'كلمني على واتساب لأي تفاصيل.') + '</p>'
-            + '<div class="scard-f"><div class="c-price">' + (s.price > 0 ? money(s.price) + (s.unit ? '<small>' + esc(s.unit) + '</small>' : '') : 'بالاتفاق') + '</div>'
+            + '<div class="scard-f"><div class="c-price">' + priceHtml(s) + '</div>'
             + '<div class="scard-b"><button type="button" class="btn-view">عرض</button><a class="btn btn-primary sm" href="order.html">اطلب</a></div></div></div>').join('')
           + '</div></div>').join('');
         grid.querySelectorAll('.btn-view').forEach(b => b.onclick = () => { const c = b.closest('.scard'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'إخفاء' : 'عرض'; });
@@ -141,7 +152,7 @@
         });
         $('#svcQ').oninput = e => { q = e.target.value.trim(); draw(); };
       }
-      if (!SERVICES_LIST.length) grid.innerHTML = '<div class="soft">مفيش خدمات منشورة دلوقتي.</div>'; else draw();
+      if (!HOME.length) grid.innerHTML = '<div class="soft">مفيش خدمات منشورة دلوقتي.</div>'; else draw();
     }
 
     const faqBox = $('#faqList');
@@ -163,13 +174,33 @@
   async function loadServices() {
     if (MOCK) return SERVICES;
     try {
-      const rows = await api('/rest/v1/rpc/list_services', { method: 'POST', body: {} });
-      if (Array.isArray(rows) && rows.length) {
-        SERVICES_LIST = rows.map(r => ({ id: r.id, name: r.name, desc: r.description || '', price: Number(r.price) || 0, unit: r.unit || '', icon: r.icon || 'spark', badge: r.badge || '' }));
+      let cat = null;
+      try { cat = await api('/rest/v1/rpc/list_catalog', { method: 'POST', body: {} }); } catch (e) { cat = null; }
+      if (cat && Array.isArray(cat.services) && cat.services.length) {
+        const cn = {}; (cat.categories || []).forEach(c => { cn[c.id] = c.name; });
+        SERVICES_LIST = cat.services.map(r => ({
+          id: r.id, name: r.name, desc: r.description || '', price: Number(r.price) || 0, final: Number(r.final_price), unit: r.unit || '',
+          icon: r.icon || 'spark', badge: r.badge || '', platform: r.platform || '', cat: cn[r.category_id] || 'أخرى', showHome: !!r.show_home,
+          homeSort: r.home_sort || 0, sort: r.sort || 0, discType: r.discount_type || 'none', discValue: Number(r.discount_value) || 0
+        }));
+        CAT_ORDER = (cat.categories || []).map(c => c.name);
+        (cat.platforms || []).forEach(p => { PLAT_COLOR[p.key] = p.color; });
+      } else {
+        const rows = await api('/rest/v1/rpc/list_services', { method: 'POST', body: {} });
+        if (Array.isArray(rows) && rows.length) {
+          SERVICES_LIST = rows.map(r => ({ id: r.id, name: r.name, desc: r.description || '', price: Number(r.price) || 0, final: Number(r.price) || 0, unit: r.unit || '', icon: r.icon || 'spark', badge: r.badge || '', platform: '', showHome: true }));
+        }
       }
     } catch (e) { /* fall back to built-in list */ }
     return SERVICES_LIST;
   }
+  let CAT_ORDER = [];
+  const PLAT_COLOR = {};
+  const fin = s => (s.final != null && !isNaN(s.final)) ? s.final : s.price;
+  const priceHtml = s => s.price > 0
+    ? (fin(s) < s.price ? '<span class="pr-new">' + money(fin(s)) + '</span><s class="pr-old">' + money(s.price) + '</s>' : money(s.price)) + (s.unit ? '<small>' + esc(s.unit) + '</small>' : '')
+    : 'بالاتفاق';
+  const pico = (s, n) => window.MP_ICON ? window.MP_ICON(s.platform || '', n || 36, PLAT_COLOR[s.platform]) : '';
 
   const money = n => new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 0 }).format(n || 0) + ' ج.م';
   const $ = s => document.querySelector(s);
@@ -249,16 +280,15 @@
       mockSave(list);
       return code;
     }
-    return api('/rest/v1/rpc/create_order', {
-      method: 'POST',
-      body: {
-        p_name: payload.customer_name, p_phone: payload.phone, p_service: payload.service_name,
+    const rpcBody = {
+        p_service_id: payload.service_id,
+        p_name: payload.customer_name, p_phone: payload.phone,
         p_details: payload.details || '', p_purpose: payload.purpose || '',
-        p_amount: payload.amount, p_referral: payload.referral_code || '',
+        p_referral: payload.referral_code || '',
         p_transfer_from: payload.transfer_from || '', p_transfer_ref: payload.transfer_ref || '',
         p_receipt: payload.receipt_path || ''
-      }
-    });
+    };
+    return api('/rest/v1/rpc/create_order_v2', { method: 'POST', body: rpcBody });
   }
 
   async function trackOrder(code, phone) {
@@ -287,9 +317,9 @@
       picks.innerHTML = SERVICES_LIST.map(s => `
       <label class="pick" data-id="${s.id}">
         <input type="radio" name="svc" value="${s.id}" hidden>
-        <span class="rb"></span>
+        <span class="rb"></span>${pico(s, 40)}
         <div><h4>${esc(s.name)}</h4><p>${esc(s.desc)}</p>
-          <div class="p-price">من ${money(s.price)} ${esc(s.unit)}</div></div>
+          <div class="p-price">${s.price > 0 ? 'من ' + priceHtml(s) : 'بالاتفاق، كلمنا على واتساب'}</div></div>
       </label>`).join('');
     }
     renderPicks();
@@ -300,6 +330,7 @@
       $$('#picks .pick').forEach(c => c.classList.remove('on'));
       card.classList.add('on');
       chosen = SERVICES_LIST.find(s => s.id === card.dataset.id);
+      if (chosen && !(fin(chosen) > 0)) { chosen = null; card.classList.remove('on'); $('#nextBtn').disabled = true; updateSummary(); toast('السعر بالاتفاق، كلمنا على واتساب ونحدد معاك'); return; }
       $('#nextBtn').disabled = false;
       updateSummary();
     });
@@ -316,9 +347,9 @@
     }
 
     function updateSummary() {
-      const amount = chosen ? chosen.price : 0;
+      const amount = chosen ? fin(chosen) : 0;
       const ref = ($('#referral').value || '').trim();
-      const pct = Number(st('referral.discount', 15)) || 0;
+      const pct = (ref && cpState.code === ref.toUpperCase() && cpState.pct != null) ? cpState.pct : (Number(st('referral.discount', 15)) || 0);
       const disc = ref && pct ? Math.round(amount * pct / 100) : 0;
       $('#sumService').textContent = chosen ? chosen.name : '—';
       $('#sumPrice').textContent = money(amount);
@@ -326,7 +357,22 @@
       $('#sumTotal').textContent = money(amount - disc);
       return { amount, disc, total: amount - disc };
     }
-    $('#referral').addEventListener('input', updateSummary);
+    const cpState = { code: '', pct: null };
+    let cpT;
+    $('#referral').addEventListener('input', () => {
+      updateSummary();
+      clearTimeout(cpT);
+      const ref = ($('#referral').value || '').trim().toUpperCase();
+      if (ref.length < 3) { cpState.code = ''; cpState.pct = null; return; }
+      cpT = setTimeout(async () => {
+        try {
+          const r = await api('/rest/v1/rpc/mp_coupon_info', { method: 'POST', body: { p_code: ref } });
+          cpState.code = ref; cpState.pct = (r == null || r === '') ? null : Number(r);
+          const dl2 = $('#discLabel'); if (dl2) dl2.textContent = cpState.pct != null ? 'خصم الكوبون (' + cpState.pct + '٪)' : 'خصم كود الإحالة (' + (Number(st('referral.discount', 15)) || 0) + '٪)';
+          updateSummary();
+        } catch (e) {}
+      }, 400);
+    });
 
     $('#nextBtn').addEventListener('click', () => go(2));
     $('#backBtn').addEventListener('click', () => go(1));
@@ -360,7 +406,7 @@
         if (!MOCK) path = await uploadReceipt(file);
         const code = await createOrder({
           customer_name: $('#fullName').value.trim(), phone: $('#phone').value.trim(),
-          service_name: chosen.name, details: $('#details').value.trim(), purpose: $('#purpose').value.trim(),
+          service_name: chosen.name, service_id: chosen.id, details: $('#details').value.trim(), purpose: $('#purpose').value.trim(),
           amount: s.amount, discount: s.disc, total: s.total,
           referral_code: ($('#referral').value || '').trim(),
           transfer_from: from, transfer_ref: $('#transferRef').value.trim(), receipt_path: path
@@ -613,7 +659,7 @@
     const page = document.body.dataset.page;
     if (page === 'dash') return initDash();
     await loadSettings();
-    applyChrome();
+    applyChrome(); applyMaintenance();
     if (page === 'home') initHome();
     if (page === 'order') initOrder();
     if (page === 'track') initTrack();
