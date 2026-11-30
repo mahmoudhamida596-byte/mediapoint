@@ -155,6 +155,7 @@
     bindContent();
     bindContact();
     await loadOrders();
+    autoRefreshOrders();
   }
 
   /* ---------- tabs ---------- */
@@ -186,15 +187,28 @@
   }
 
   /* ---------- orders ---------- */
-  async function loadOrders() {
+  async function loadOrders(silent) {
     try {
       ORDERS = await api('/rest/v1/orders?select=*&order=created_at.desc&limit=200', { token: SESSION.token });
     } catch (e) {
+      if (silent) return;
       toast('مش قادر يجيب الطلبات: ' + e.message, 'bad');
       ORDERS = [];
     }
     renderOrders(ORDERS);
     renderCustomers();
+  }
+  let OT = null;
+  function autoRefreshOrders() {
+    if (OT) return;
+    OT = setInterval(() => {
+      if (document.hidden || !SESSION || !SESSION.token) return;
+      const ae = document.activeElement;
+      if (ae && ae.classList && ae.classList.contains('stat-sel')) return;
+      loadOrders(true);
+    }, 20000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && SESSION && SESSION.token) loadOrders(true); });
+    window.addEventListener('focus', () => { if (SESSION && SESSION.token) loadOrders(true); });
   }
 
   function renderOrders(list) {
