@@ -7,7 +7,7 @@
 <title>لوحة التحكم — ميديا بوينت</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body class="app" data-page="dash">
 
@@ -38,7 +38,7 @@
 <div class="shell hidden" id="dash">
 
   <aside class="side">
-    <div class="brand"><span class="mark">م</span><span class="bname">ميديا بوينت<small>لوحة التحكم</small></span></div>
+    <div class="brand"><span class="mark">م</span><span class="bname"><b class="en">MediaPoint</b>ميديا بوينت<small>لوحة التحكم</small></span></div>
     <nav>
       <a class="on" href="#" data-tab="orders">الطلبات</a>
       <a href="#" data-tab="services">الخدمات والأسعار</a>
@@ -84,6 +84,11 @@
         <div class="stat"><div class="lbl">تم التنفيذ</div><div class="num" id="sDone">—</div></div>
         <div class="stat"><div class="lbl">إجمالي التحصيل</div><div class="num" id="sMoney">—</div></div>
       </div>
+
+      <section class="box" style="margin-bottom:16px">
+        <div class="box-h"><h3>الطلبات آخر ٧ أيام</h3><span class="soft" style="font-size:12px">من جدول الطلبات الحقيقي</span></div>
+        <div class="chart" id="ordChart"></div>
+      </section>
 
       <section class="box">
         <div class="box-h"><h3>آخر الطلبات</h3><span class="soft" style="font-size:12px">غيّر الحالة من القايمة على يمين كل طلب</span></div>
@@ -167,6 +172,6 @@
 </div>
 
 <script src="config.js?v=5"></script>
-<script src="admin.js?v=8"></script>
+<script src="admin.js?v=10"></script>
 </body>
 </html>
