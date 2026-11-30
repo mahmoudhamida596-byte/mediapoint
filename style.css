@@ -598,3 +598,6 @@ body{overflow-x:hidden}
 .chart .cb span{font-size:11.5px;color:var(--soft)}.chart .cb b{font-size:12px}
 .side{background:linear-gradient(180deg,#0B1B4A,#0B1220)}
 @media(max-width:640px){.svc-cardgrid{grid-template-columns:1fr}.scard-f{flex-direction:row}}
+.maint{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#0B1B4A,#1537A8);display:grid;place-items:center;padding:20px}
+.maint-card{background:#fff;border-radius:22px;padding:34px 28px;max-width:420px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.maint-card .mark{margin:0 auto 14px}.maint-card h2{margin:0 0 8px;font-size:21px}.maint-card p{margin:0;color:var(--muted);line-height:1.9}
