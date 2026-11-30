@@ -1,0 +1,6 @@
+.pi{flex:none;display:block;border-radius:11px}
+.scard-t{display:flex;align-items:center;gap:10px}
+.scard-t b{flex:1}
+.pr-new{font-weight:800}.pr-old{color:#98a0b3;font-size:.8em;margin-inline-start:8px;font-weight:600}
+.pick{align-items:center}
+.pick .pi{margin-inline:6px}
